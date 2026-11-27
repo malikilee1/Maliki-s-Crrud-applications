@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ book.title }}</h1>
+  <dl>
+    <dt>ID</dt><dd>{{ book.id }}</dd>
+    <dt>Author</dt><dd>{{ book.author }}</dd>
+    <dt>Year</dt><dd>{{ book.year }}</dd>
+    <dt>Genre</dt><dd>{{ book.genre }}</dd>
+    <dt>Rating</dt><dd>{{ book.rating if book.rating is not none else "Not rated" }}</dd>
+  </dl>
+  <div class="actions">
+    <a href="{{ url_for('edit', book_id=book.id) }}" class="btn">Edit</a>
+    <form action="{{ url_for('delete', book_id=book.id) }}" method="post"
+          onsubmit="return confirm('Delete this book?');">
+      <button class="btn danger">Delete</button>
+    </form>
+    <a href="{{ url_for('index') }}" class="btn secondary">Back to list</a>
+  </div>
+</div>
+{% endblock %}

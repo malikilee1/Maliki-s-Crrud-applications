@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All Books</h1>
+{% if books %}
+<table>
+  <thead>
+    <tr><th>ID</th><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Rating</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+    <tr>
+      <td>{{ book.id }}</td>
+      <td><a href="{{ url_for('detail', book_id=book.id) }}">{{ book.title }}</a></td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.year }}</td>
+      <td>{{ book.genre }}</td>
+      <td>{{ book.rating if book.rating is not none else "—" }}</td>
+      <td class="actions">
+        <a href="{{ url_for('edit', book_id=book.id) }}" class="btn small">Edit</a>
+        <form action="{{ url_for('delete', book_id=book.id) }}" method="post"
+              onsubmit="return confirm('Delete this book?');">
+          <button class="btn small danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No books yet. <a href="{{ url_for('create') }}">Add the first one.</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Book" if mode == "edit" else "Add Book" }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ "Edit Book" if mode == "edit" else "Add a Book" }}</h1>
+  <form method="post">
+    <label>Title <input name="title" required maxlength="200" value="{{ book.title or '' }}"></label>
+    <label>Author <input name="author" required maxlength="100" value="{{ book.author or '' }}"></label>
+    <label>Year <input name="year" type="number" required min="0" max="2100" value="{{ book.year or '' }}"></label>
+    <label>Genre <input name="genre" maxlength="50" value="{{ book.genre or '' }}"></label>
+    <label>Rating (0–5) <input name="rating" type="number" step="0.1" min="0" max="5"
+           value="{{ book.rating if book.rating is not none else '' }}"></label>
+    <div class="actions">
+      <button class="btn">{{ "Save Changes" if mode == "edit" else "Create" }}</button>
+      <a href="{{ url_for('detail', book_id=book.id) if mode == 'edit' else url_for('index') }}"
+         class="btn secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
